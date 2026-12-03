@@ -1,0 +1,35 @@
+name: Python Unit Tests
+
+# 触发条件：每次 push（提交代码）或 pull_request 时自动运行
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+
+jobs:
+  test:
+    # 使用最新的 Ubuntu 虚拟机作为运行环境
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 拉取你的仓库代码到虚拟机
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. 配置 Python 环境
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 3. 安装 pytest（如果你还有 requirements.txt，也可以在这里一并安装）
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      # 4. 自动运行单元测试
+      - name: Run unit tests
+        run: |
+          pytest -v
